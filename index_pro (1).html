@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScholarEase | Smarter Scholarship Discovery</title>
+  <meta name="description" content="ScholarEase helps students discover, check and track scholarships with an AI-powered assistant." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================
+       DESIGN SYSTEM
+       ========================================================== */
+    :root {
+      --indigo: #4f46e5;
+      --indigo-dark: #3730a3;
+      --violet: #7c3aed;
+      --pink: #ec4899;
+      --orange: #f97316;
+      --amber: #f59e0b;
+      --teal: #14b8a6;
+      --sky: #0ea5e9;
+      --green: #16a34a;
+      --red: #e11d48;
+
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --surface: #f8fafc;
+      --white: #ffffff;
+
+      --grad-brand: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #ec4899 100%);
+      --grad-hero: linear-gradient(135deg, #1e1b4b 0%, #3730a3 40%, #7c3aed 75%, #db2777 100%);
+      --grad-sun: linear-gradient(120deg, #fde047 0%, #fb923c 45%, #f472b6 100%);
+
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px -8px rgba(79, 70, 229, 0.18);
+      --shadow-lg: 0 24px 50px -16px rgba(15, 23, 42, 0.25);
+
+      --font-head: "Poppins", "Inter", system-ui, sans-serif;
+      --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; font-family: var(--font-body); color: var(--ink-soft); background: var(--white);
+      line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    h1, h2, h3, h4, p { margin: 0; }
+    h1, h2, h3, h4 { font-family: var(--font-head); color: var(--ink); }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; padding: 0; }
+    :focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 96px 0; position: relative; }
+    .section--tint { background: linear-gradient(180deg, #f5f3ff 0%, #fdf2f8 100%); }
+    .section-head { text-align: center; max-width: 720px; margin: 0 auto 56px; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+    .section-head--left { text-align: left; align-items: flex-start; margin-left: 0; }
+    .h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+    .lead { font-size: 17px; color: var(--muted); }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      background: linear-gradient(90deg, #eef2ff, #fdf2f8); color: var(--violet);
+      border: 1px solid #ddd6fe;
+    }
+    .gradient-text {
+      background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; border: 0; cursor: pointer;
+      font-size: 15px; font-weight: 600; line-height: 1.2; white-space: nowrap;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .btn--grad { background: var(--grad-brand); color: #fff; box-shadow: 0 10px 22px -8px rgba(124, 58, 237, 0.6); }
+    .btn--grad:hover:not(:disabled) { box-shadow: 0 16px 30px -10px rgba(124, 58, 237, 0.7); }
+    .btn--white { background: #fff; color: var(--indigo-dark); box-shadow: var(--shadow-md); }
+    .btn--white:hover:not(:disabled) { background: #f8fafc; }
+    .btn--outline-light { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.35); backdrop-filter: blur(6px); }
+    .btn--outline-light:hover { background: rgba(255,255,255,0.22); }
+    .btn--soft { background: #eef2ff; color: var(--indigo); }
+    .btn--soft:hover { background: #e0e7ff; }
+    .btn--block { width: 100%; }
+    .btn--sm { padding: 8px 14px; font-size: 13px; border-radius: 10px; }
+    .btn--ghost { background: transparent; color: var(--ink-soft); padding: 8px 12px; }
+    .btn--ghost:hover { color: var(--indigo); transform: none; }
+
+    /* Icon badges (each gets its own colour) */
+    .ico {
+      width: 52px; height: 52px; border-radius: 16px; display: inline-flex; align-items: center; justify-content: center;
+      color: #fff; flex-shrink: 0; box-shadow: 0 10px 20px -8px currentColor;
+    }
+    .ico svg { width: 24px; height: 24px; }
+    .ico--indigo { background: linear-gradient(135deg, #6366f1, #4f46e5); color: #4f46e5; }
+    .ico--pink { background: linear-gradient(135deg, #f472b6, #ec4899); color: #ec4899; }
+    .ico--teal { background: linear-gradient(135deg, #2dd4bf, #14b8a6); color: #14b8a6; }
+    .ico--orange { background: linear-gradient(135deg, #fb923c, #f97316); color: #f97316; }
+    .ico--sky { background: linear-gradient(135deg, #38bdf8, #0ea5e9); color: #0ea5e9; }
+    .ico--violet { background: linear-gradient(135deg, #a78bfa, #7c3aed); color: #7c3aed; }
+    .ico--amber { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #f59e0b; }
+    .ico--sm { width: 36px; height: 36px; border-radius: 11px; }
+    .ico--sm svg { width: 18px; height: 18px; }
+
+    /* Form controls */
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field label { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .field input, .field select {
+      width: 100%; padding: 12px 14px; border-radius: var(--radius-sm); border: 1.5px solid var(--border);
+      background: #fff; color: var(--ink); font-size: 15px; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.15); }
+    .field input.is-invalid { border-color: var(--red); box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.12); }
+    .field .hint { font-size: 12px; color: var(--muted); }
+    .field .error-text { font-size: 12px; color: var(--red); min-height: 16px; font-weight: 500; }
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+
+    .chip {
+      display: inline-flex; align-items: center; padding: 7px 14px; border-radius: 999px; cursor: pointer;
+      background: #fff; border: 1.5px solid #c7d2fe; color: var(--indigo); font-size: 13px; font-weight: 600;
+      transition: all 0.2s;
+    }
+    .chip:hover { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap;
+    }
+    .badge--indigo { background: #e0e7ff; color: var(--indigo-dark); }
+    .badge--green { background: #dcfce7; color: #166534; }
+    .badge--amber { background: #fef3c7; color: #92400e; }
+    .badge--pink { background: #fce7f3; color: #9d174d; }
+    .badge--slate { background: #e2e8f0; color: #334155; }
+    .mono { font-family: var(--font-mono); }
+
+    /* Navigation */
+    .nav {
+      position: sticky; top: 0; z-index: 60; background: rgba(255,255,255,0.85);
+      backdrop-filter: saturate(180%) blur(12px); border-bottom: 1px solid var(--border);
+    }
+    .nav__inner { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 700; font-size: 19px; color: var(--ink); }
+    .brand__mark {
+      width: 38px; height: 38px; border-radius: 12px; background: var(--grad-brand); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center; box-shadow: var(--shadow-md);
+    }
+    .brand__mark svg { width: 20px; height: 20px; }
+    .nav__links { display: flex; align-items: center; gap: 6px; }
+    .nav__links a {
+      padding: 8px 14px; border-radius: 10px; font-size: 15px; font-weight: 500; color: var(--ink-soft);
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav__links a:hover { background: #eef2ff; color: var(--indigo); }
+    .nav__actions { display: flex; align-items: center; gap: 10px; }
+    .nav__toggle {
+      display: none; width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: #fff; cursor: pointer; align-items: center; justify-content: center; color: var(--ink);
+    }
+    .nav__toggle svg { width: 22px; height: 22px; }
+    .nav__mobile { display: none; flex-direction: column; padding: 8px 24px 20px; border-top: 1px solid var(--border); background: #fff; }
+    .nav__mobile a { padding: 14px 0; font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--border); }
+    .nav__mobile.is-open { display: flex; }
+
+    /* Hero */
+    .hero {
+      position: relative; overflow: hidden; background: var(--grad-hero); color: #e0e7ff; padding: 96px 0 110px;
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.55; pointer-events: none;
+    }
+    .hero::before { width: 420px; height: 420px; background: #f472b6; top: -120px; right: -80px; }
+    .hero::after { width: 380px; height: 380px; background: #22d3ee; bottom: -140px; left: -100px; }
+    .hero__grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+    .hero__copy { display: flex; flex-direction: column; gap: 24px; }
+    .hero__pill {
+      align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); color: #fff; font-size: 13px; font-weight: 600;
+    }
+    .hero__pill svg { width: 16px; height: 16px; color: #fde047; }
+    .hero h1 { color: #fff; font-size: clamp(36px, 5vw, 58px); font-weight: 800; line-height: 1.08; letter-spacing: -0.025em; }
+    .hero h1 .hl {
+      background: var(--grad-sun); -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero__body { font-size: 18px; color: #c7d2fe; max-width: 540px; }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero__chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero__chips span {
+      padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #fff;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    /* Dashboard mockup */
+    .mockup {
+      background: #fff; border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-lg); color: var(--ink-soft);
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+    .mockup__chrome {
+      display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: linear-gradient(90deg, #f1f5f9, #faf5ff);
+      border-bottom: 1px solid var(--border);
+    }
+    .mockup__dots { display: flex; gap: 6px; }
+    .mockup__dots span { width: 11px; height: 11px; border-radius: 50%; }
+    .mockup__dots span:nth-child(1) { background: #fb7185; }
+    .mockup__dots span:nth-child(2) { background: #fbbf24; }
+    .mockup__dots span:nth-child(3) { background: #4ade80; }
+    .mockup__url {
+      flex: 1; max-width: 300px; margin: 0 auto; background: #fff; border: 1px solid var(--border); border-radius: 8px;
+      padding: 5px 12px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .mockup__body { display: grid; grid-template-columns: 170px 1fr; }
+    .mockup__sidebar { background: #faf5ff; border-right: 1px solid var(--border); padding: 16px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .side-tab {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 0; background: none;
+      font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; text-align: left; transition: all 0.2s;
+    }
+    .side-tab i { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; flex-shrink: 0; }
+    .side-tab:hover { background: #ede9fe; color: var(--violet); }
+    .side-tab.is-active { background: #fff; color: var(--indigo); box-shadow: var(--shadow-sm); }
+    .side-tab.is-active i { background: var(--grad-brand); }
+    .mockup__main { padding: 20px; display: flex; flex-direction: column; gap: 16px; background: #fff; }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .kpi { border-radius: 14px; padding: 14px; color: #fff; }
+    .kpi--1 { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+    .kpi--2 { background: linear-gradient(135deg, #f472b6, #ec4899); }
+    .kpi--3 { background: linear-gradient(135deg, #fb923c, #f97316); }
+    .kpi__label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.9; }
+    .kpi__value { font-family: var(--font-mono); font-size: 18px; font-weight: 700; margin-top: 4px; }
+    .panel { border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .panel__head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 13px; font-weight: 700; color: var(--ink); }
+    .sparkline { width: 100%; height: 90px; }
+    .empty-state {
+      border: 2px dashed #c7d2fe; border-radius: 14px; padding: 24px; text-align: center; color: var(--muted);
+      font-size: 14px; background: linear-gradient(180deg, #faf5ff, #fff);
+    }
+    .empty-state strong { display: block; color: var(--ink); font-family: var(--font-head); font-size: 15px; margin-bottom: 4px; }
+    .row-list { display: flex; flex-direction: column; gap: 8px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--border); font-size: 14px; color: var(--ink-soft); }
+
+    /* Feature cards */
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .feature {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 30px;
+      display: flex; flex-direction: column; gap: 18px; text-align: left; cursor: pointer; position: relative; overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .feature::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: var(--accent); }
+    .feature:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: transparent; }
+    .feature h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .feature p { font-size: 15px; color: var(--muted); }
+    .feature__num { margin-left: auto; font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--accent); }
+    .feature__head { display: flex; align-items: center; gap: 14px; }
+
+    /* About split */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .split__copy { display: flex; flex-direction: column; gap: 22px; }
+    .checklist { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+    .checklist li { display: flex; align-items: center; gap: 14px; font-size: 15px; font-weight: 500; color: var(--ink); }
+    .checklist svg { width: 16px; height: 16px; color: #fff; }
+    .check-dot { width: 28px; height: 28px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .check-dot--a { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+    .check-dot--b { background: linear-gradient(135deg, #f472b6, #ec4899); }
+    .check-dot--c { background: linear-gradient(135deg, #2dd4bf, #14b8a6); }
+    .check-dot--d { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+
+    .chat-mock { display: flex; flex-direction: column; min-height: 440px; }
+    .chat__log { flex: 1; padding: 22px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; max-height: 460px; background: #fff; }
+    .bubble { display: flex; gap: 10px; align-items: flex-end; }
+    .bubble--user { justify-content: flex-end; }
+    .bubble__text { font-size: 14px; line-height: 1.6; padding: 12px 16px; border-radius: 16px; max-width: 82%; white-space: pre-line; }
+    .bubble--user .bubble__text { background: var(--grad-brand); color: #fff; border-bottom-right-radius: 4px; }
+    .bubble--ai .bubble__text { background: #f1f5f9; color: var(--ink); border-bottom-left-radius: 4px; }
+    .avatar { width: 34px; height: 34px; border-radius: 11px; background: var(--grad-brand); color: #fff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .avatar svg { width: 18px; height: 18px; }
+    .chat__chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 22px 14px; background: #fff; }
+    .chat__form { display: flex; gap: 10px; padding: 14px 16px; border-top: 1px solid var(--border); background: var(--surface); }
+    .chat__form input { flex: 1; border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 15px; background: #fff; }
+    .chat__form input:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 4px rgba(124,58,237,0.15); }
+    .chat__form .btn { padding: 12px 16px; }
+    .typing { font-size: 12px; color: var(--muted); padding: 0 22px 8px; min-height: 18px; background: #fff; }
+
+    /* Funding strip */
+    .funding { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+    .funding__card { border-radius: var(--radius-lg); padding: 26px; color: #fff; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow-md); }
+    .funding__card h3 { color: #fff; font-size: 17px; font-weight: 700; }
+    .funding__card p { color: rgba(255,255,255,0.9); font-size: 15px; }
+    .funding__card .ico { background: rgba(255,255,255,0.2); color: #fff; box-shadow: none; }
+    .funding__card--a { background: linear-gradient(135deg, #6366f1, #4338ca); }
+    .funding__card--b { background: linear-gradient(135deg, #ec4899, #be185d); }
+    .funding__card--c { background: linear-gradient(135deg, #14b8a6, #0f766e); }
+
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; position: relative; }
+    .steps::before {
+      content: ""; position: absolute; top: 34px; left: 12%; right: 12%; height: 3px; border-radius: 3px;
+      background: linear-gradient(90deg, #6366f1, #ec4899, #f97316, #14b8a6);
+      opacity: 0.35;
+    }
+    .step { position: relative; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px 22px; display: flex; flex-direction: column; gap: 12px; text-align: center; align-items: center; box-shadow: var(--shadow-sm); }
+    .step__circle {
+      width: 68px; height: 68px; border-radius: 50%; color: #fff; font-family: var(--font-head); font-size: 22px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 12px 22px -8px rgba(15,23,42,0.35);
+      background: var(--c); border: 4px solid #fff;
+    }
+    .step h3 { font-size: 17px; font-weight: 700; }
+    .step p { font-size: 14px; color: var(--muted); }
+
+    /* Search and recommendations */
+    .tool-grid { display: grid; grid-template-columns: 2fr 3fr; gap: 28px; align-items: start; }
+    .card {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 30px; box-shadow: var(--shadow-md);
+    }
+    .card--accent-top { border-top: 5px solid transparent; border-image: var(--grad-brand) 1; border-top-width: 5px; }
+    .card h3 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+    .card > p.muted { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+    .results-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; font-size: 14px; color: var(--muted); font-weight: 600; flex-wrap: wrap; }
+    .result-card {
+      border: 1px solid var(--border); border-left: 5px solid var(--violet); border-radius: 14px; padding: 18px;
+      display: flex; justify-content: space-between; gap: 16px; align-items: center; background: #fff; transition: box-shadow 0.2s;
+    }
+    .result-card:hover { box-shadow: var(--shadow-md); }
+    .result-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .result-card p { font-size: 13px; color: var(--muted); }
+    .result-card__actions { display: flex; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
+    .section-sub { font-family: var(--font-head); font-size: 16px; font-weight: 700; margin: 26px 0 12px; color: var(--ink); }
+
+    /* Eligibility */
+    .eligibility-result { display: flex; flex-direction: column; gap: 18px; }
+    .status-banner { display: flex; gap: 14px; align-items: flex-start; padding: 18px; border-radius: 14px; background: #f1f5f9; border: 1px solid var(--border); }
+    .status-banner strong { display: block; font-family: var(--font-head); font-size: 16px; margin-bottom: 4px; color: var(--ink); }
+    .status-banner p { font-size: 14px; color: var(--ink-soft); }
+    .status-banner--ok { background: linear-gradient(135deg, #ecfdf5, #f0fdfa); border-color: #a7f3d0; }
+    .status-banner--warn { background: linear-gradient(135deg, #fffbeb, #fff7ed); border-color: #fde68a; }
+    .req-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .req-col { border-radius: 14px; padding: 16px; background: var(--surface); border: 1px solid var(--border); }
+    .req-col h4 { font-family: var(--font-body); font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+    .req-col--ok h4 { color: var(--green); }
+    .req-col--miss h4 { color: var(--orange); }
+    .req-col ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--ink-soft); }
+    .req-col li { display: flex; gap: 8px; align-items: flex-start; }
+    .req-col li svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 3px; }
+
+    /* Categories */
+    .categories { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .category {
+      border: 0; border-radius: var(--radius-lg); padding: 28px; text-align: left; cursor: pointer; color: #fff;
+      background: var(--grad); display: flex; flex-direction: column; gap: 14px; min-height: 230px; position: relative; overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease; box-shadow: var(--shadow-md);
+    }
+    .category::after { content: ""; position: absolute; width: 140px; height: 140px; right: -40px; bottom: -50px; border-radius: 50%; background: rgba(255,255,255,0.15); }
+    .category:hover { transform: translateY(-6px) scale(1.01); box-shadow: var(--shadow-lg); }
+    .category h3 { color: #fff; font-size: 19px; font-weight: 700; }
+    .category p { color: rgba(255,255,255,0.92); font-size: 14px; line-height: 1.55; }
+    .category .ico { background: rgba(255,255,255,0.22); color: #fff; box-shadow: none; }
+    .category__go { margin-top: auto; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+    .category__go svg { width: 16px; height: 16px; }
+    .category--government { --grad: linear-gradient(135deg, #6366f1, #4338ca); }
+    .category--merit { --grad: linear-gradient(135deg, #f59e0b, #ea580c); }
+    .category--need { --grad: linear-gradient(135deg, #14b8a6, #0d9488); }
+    .category--engineering { --grad: linear-gradient(135deg, #0ea5e9, #7c3aed); }
+
+    /* Application guidance */
+    .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .guide {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px;
+      display: flex; flex-direction: column; gap: 16px; box-shadow: var(--shadow-sm); border-top: 4px solid var(--accent);
+    }
+    .guide h3 { font-size: 18px; font-weight: 700; }
+    .guide ul, .guide ol { margin: 0; padding-left: 20px; font-size: 15px; color: var(--ink-soft); display: flex; flex-direction: column; gap: 8px; }
+    .guide ul li::marker { color: var(--accent); }
+    .guide ol li::marker { color: var(--accent); font-weight: 700; }
+    .portal-list { display: flex; flex-direction: column; gap: 10px; }
+    .portal-list a {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 12px;
+      background: linear-gradient(90deg, #eef2ff, #fdf2f8); color: var(--ink); font-size: 14px; font-weight: 600; transition: transform 0.2s;
+    }
+    .portal-list a:hover { transform: translateX(4px); }
+    .portal-list small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; }
+    .portal-list svg { width: 18px; height: 18px; color: var(--violet); flex-shrink: 0; }
+
+    /* Deadlines */
+    .stats-line { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+    .deadline-form { display: grid; grid-template-columns: 2fr 1fr auto; gap: 14px; align-items: end; margin-bottom: 22px; }
+    .deadline-list { display: flex; flex-direction: column; gap: 10px; }
+    .deadline-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      padding: 16px 18px; border-radius: 14px; border: 1px solid var(--border); background: #fff; border-left: 5px solid var(--violet);
+    }
+    .deadline-item__title { font-weight: 700; color: var(--ink); font-size: 15px; }
+    .deadline-item__meta { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .deadline-item__actions { display: flex; gap: 10px; align-items: center; }
+    .icon-btn { width: 36px; height: 36px; border-radius: 10px; border: 0; background: #fee2e2; color: var(--red); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .icon-btn:hover { background: #fecaca; }
+    .icon-btn svg { width: 16px; height: 16px; }
+
+    /* CTA */
+    .cta {
+      position: relative; overflow: hidden; border-radius: 28px; padding: 56px; color: #e0e7ff;
+      background: var(--grad-hero); display: flex; justify-content: space-between; align-items: center; gap: 36px; flex-wrap: wrap;
+      box-shadow: var(--shadow-lg);
+    }
+    .cta::before { content: ""; position: absolute; width: 340px; height: 340px; right: -100px; top: -140px; border-radius: 50%; background: #f472b6; filter: blur(70px); opacity: 0.5; }
+    .cta > * { position: relative; }
+    .cta h2 { color: #fff; font-size: clamp(28px, 3.2vw, 38px); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+    .cta p { margin-top: 14px; font-size: 17px; color: #c7d2fe; max-width: 560px; }
+    .cta__actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .cta input {
+      padding: 14px 18px; min-width: 260px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.12); color: #fff; font-size: 15px; backdrop-filter: blur(6px);
+    }
+    .cta input::placeholder { color: #c7d2fe; }
+    .cta input:focus { outline: none; border-color: #fde047; background: rgba(255,255,255,0.18); }
+    .cta .link-btn { background: none; border: 0; color: #fff; font-weight: 600; cursor: pointer; padding: 12px; text-decoration: underline; text-underline-offset: 4px; }
+
+    /* Registration */
+    .register { display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: start; }
+    .register__info ul { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-direction: column; gap: 16px; }
+    .register__info li { display: flex; gap: 14px; align-items: center; font-size: 15px; color: var(--ink); font-weight: 500; }
+    .form-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
+    .form-note { font-size: 13px; color: var(--muted); text-align: center; }
+    .spinner {
+      width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,0.4); border-top-color: #fff; border-radius: 50%;
+      animation: spin 0.8s linear infinite; display: none;
+    }
+    .btn.is-loading .spinner { display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Toasts */
+    .toast-stack { position: fixed; right: 22px; bottom: 22px; display: flex; flex-direction: column; gap: 12px; z-index: 200; max-width: 390px; }
+    .toast {
+      display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: 14px; background: #fff;
+      box-shadow: var(--shadow-lg); font-size: 14px; color: var(--ink-soft); animation: toast-in 0.3s ease-out; border: 1px solid var(--border);
+    }
+    .toast strong { display: block; color: var(--ink); font-family: var(--font-head); margin-bottom: 2px; }
+    .toast--success { border-left: 5px solid var(--green); }
+    .toast--error { border-left: 5px solid var(--red); }
+    .toast--info { border-left: 5px solid var(--indigo); }
+    .toast__close { margin-left: auto; background: none; border: 0; cursor: pointer; color: var(--muted); font-size: 20px; line-height: 1; }
+    @keyframes toast-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    /* Footer */
+    .footer { background: #0f172a; color: #94a3b8; padding: 72px 0 32px; }
+    .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 44px; border-bottom: 1px solid #1e293b; }
+    .footer .brand { color: #fff; }
+    .footer__about { margin-top: 16px; font-size: 14px; max-width: 320px; line-height: 1.7; }
+    .footer h3 { font-family: var(--font-body); font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; }
+    .footer__col--a h3 { color: #a5b4fc; }
+    .footer__col--b h3 { color: #f9a8d4; }
+    .footer__col--c h3 { color: #5eead4; }
+    .footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .footer ul a, .footer ul button { background: none; border: 0; padding: 0; cursor: pointer; font-size: 14px; color: #cbd5e1; text-align: left; }
+    .footer ul a:hover, .footer ul button:hover { color: #fff; }
+    .footer__copy { padding-top: 24px; font-size: 13px; color: #64748b; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .hero__grid { grid-template-columns: 1fr; }
+      .categories { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .steps::before { display: none; }
+      .guide-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer__grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 960px) {
+      .nav__links, .nav__actions .btn--ghost { display: none; }
+      .nav__toggle { display: inline-flex; }
+      .features, .funding { grid-template-columns: 1fr; }
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .split, .tool-grid, .register { grid-template-columns: 1fr; gap: 40px; }
+      .cta { padding: 36px; }
+    }
+    @media (max-width: 720px) {
+      .container { padding: 0 18px; }
+      .section { padding: 64px 0; }
+      .hero { padding: 64px 0 80px; }
+      .features, .categories, .steps, .guide-grid, .req-columns, .form-grid { grid-template-columns: 1fr; }
+      .kpis { grid-template-columns: 1fr; }
+      .mockup__body { grid-template-columns: 1fr; }
+      .mockup__sidebar { flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--border); }
+      .side-tab i { display: none; }
+      .deadline-form { grid-template-columns: 1fr; }
+      .cta { padding: 28px; border-radius: 22px; }
+      .cta input { min-width: 0; width: 100%; }
+      .cta__actions { width: 100%; }
+      .cta__actions .btn, .cta__actions input { width: 100%; }
+      .result-card { flex-direction: column; align-items: stretch; }
+      .toast-stack { left: 14px; right: 14px; max-width: none; }
+      .footer__grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .hero__actions .btn { width: 100%; }
+      .mockup__url { display: none; }
+      .features { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Icon library (inline SVG symbols) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M17 11a4 4 0 1 0 0-8M3 21v-1a6 6 0 0 1 12 0v1M17 14a6 6 0 0 1 4 6v1"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ===================== NAVIGATION ===================== -->
+<header class="nav" id="top">
+  <div class="container nav__inner">
+    <a href="#top" class="brand" aria-label="ScholarEase home">
+      <span class="brand__mark"><svg aria-hidden="true"><use href="#i-award"/></svg></span>
+      ScholarEase
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#categories">Explore</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#features">Features</a>
+      <a href="#about">About</a>
+      <a href="#deadlines">Deadlines</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="btn btn--ghost" type="button" data-toast="info" data-toast-msg="Sign-in will be available once accounts are enabled.">Sign in</button>
+      <a href="#register" class="btn btn--grad">Get Started</a>
+      <button class="nav__toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="navMobile" aria-label="Open menu">
+        <svg aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="nav__mobile" id="navMobile" aria-label="Mobile">
+    <a href="#categories">Explore</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#features">Features</a>
+    <a href="#about">About</a>
+    <a href="#deadlines">Deadlines</a>
+    <a href="#register">Get Started</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <span class="hero__pill"><svg aria-hidden="true"><use href="#i-sparkle"/></svg> Your Smart Scholarship Companion</span>
+      <h1 id="hero-title">Your Dreams Deserve a Scholarship. <span class="hl">We'll Help You Find It.</span></h1>
+      <p class="hero__body">Finding the right scholarship shouldn't be complicated. ScholarEase uses AI to discover opportunities that match your academic profile, family income and eligibility.</p>
+      <div class="hero__actions">
+        <a href="#register" class="btn btn--white">Find My Scholarships <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#how-it-works" class="btn btn--outline-light">See How It Works</a>
+      </div>
+      <div class="hero__chips">
+        <span>Government schemes</span>
+        <span>Merit awards</span>
+        <span>Need-based aid</span>
+        <span>Engineering grants</span>
+      </div>
+    </div>
+
+    <div class="mockup" aria-label="ScholarEase dashboard preview">
+      <div class="mockup__chrome">
+        <div class="mockup__dots"><span></span><span></span><span></span></div>
+        <div class="mockup__url">scholarease.app / dashboard</div>
+        <span class="badge badge--indigo">AI Active</span>
+      </div>
+      <div class="mockup__body">
+        <aside class="mockup__sidebar" role="tablist" aria-label="Dashboard sections">
+          <button class="side-tab is-active" role="tab" aria-selected="true" data-target="matches"><i></i>Matches</button>
+          <button class="side-tab" role="tab" aria-selected="false" data-target="eligibility"><i></i>Eligibility</button>
+          <button class="side-tab" role="tab" aria-selected="false" data-target="assistant"><i></i>AI Assistant</button>
+          <button class="side-tab" role="tab" aria-selected="false" data-target="deadlines"><i></i>Deadlines</button>
+        </aside>
+        <div class="mockup__main">
+          <div class="kpis">
+            <div class="kpi kpi--1"><div class="kpi__label">Matched</div><div class="kpi__value" id="kpiMatched">&mdash;</div></div>
+            <div class="kpi kpi--2"><div class="kpi__label">Top Match</div><div class="kpi__value" id="kpiTop">&mdash;</div></div>
+            <div class="kpi kpi--3"><div class="kpi__label">Due Soon</div><div class="kpi__value" id="kpiDue">&mdash;</div></div>
+          </div>
+          <div class="panel">
+            <div class="panel__head">Profile Readiness <span class="badge badge--slate">Awaiting profile</span></div>
+            <svg class="sparkline" viewBox="0 0 800 90" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="spark" x1="0" x2="1"><stop offset="0%" stop-color="#6366f1"/><stop offset="50%" stop-color="#ec4899"/><stop offset="100%" stop-color="#f97316"/></linearGradient>
+              </defs>
+              <line x1="0" y1="22" x2="800" y2="22" stroke="#e2e8f0" stroke-dasharray="4 6"/>
+              <line x1="0" y1="50" x2="800" y2="50" stroke="#e2e8f0" stroke-dasharray="4 6"/>
+              <line x1="0" y1="78" x2="800" y2="78" stroke="#e2e8f0" stroke-dasharray="4 6"/>
+              <polyline points="0,70 150,60 300,64 450,40 600,46 800,28" fill="none" stroke="url(#spark)" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 7" opacity="0.7"/>
+            </svg>
+            <p style="font-size:12px;color:#64748b;margin-top:6px">Your readiness trend appears after you complete your profile.</p>
+          </div>
+          <div class="row-list">
+            <div class="row"><span>Your scholarship matches will appear here</span><span class="badge badge--pink">Pending</span></div>
+            <div class="row"><span>Complete your profile to unlock matches</span><span class="badge badge--amber">Action</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEATURES ===================== -->
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Features</span>
+      <h2 class="h2" id="features-title">Everything You Need to <span class="gradient-text">Find the Right Opportunity</span></h2>
+      <p class="lead">A simpler, smarter way to navigate scholarship opportunities, from first search to final deadline.</p>
+    </div>
+    <div class="features">
+      <button class="feature" type="button" style="--accent:#4f46e5" data-scroll="#ai-matching">
+        <div class="feature__head"><span class="ico ico--indigo"><svg aria-hidden="true"><use href="#i-target"/></svg></span><span class="feature__num">01</span></div>
+        <div><h3>AI Scholarship Matching</h3><p>Receive personalized scholarship suggestions based on your academic and eligibility profile.</p></div>
+      </button>
+      <button class="feature" type="button" style="--accent:#ec4899" data-scroll="#eligibility">
+        <div class="feature__head"><span class="ico ico--pink"><svg aria-hidden="true"><use href="#i-check-circle"/></svg></span><span class="feature__num">02</span></div>
+        <div><h3>Smart Eligibility Checker</h3><p>Understand whether you meet scholarship requirements through intelligent eligibility analysis.</p></div>
+      </button>
+      <button class="feature" type="button" style="--accent:#14b8a6" data-scroll="#categories">
+        <div class="feature__head"><span class="ico ico--teal"><svg aria-hidden="true"><use href="#i-search"/></svg></span><span class="feature__num">03</span></div>
+        <div><h3>Centralized Search</h3><p>Explore government, private, merit-based, and need-based scholarship opportunities.</p></div>
+      </button>
+      <button class="feature" type="button" style="--accent:#7c3aed" data-scroll="#assistant">
+        <div class="feature__head"><span class="ico ico--violet"><svg aria-hidden="true"><use href="#i-message"/></svg></span><span class="feature__num">04</span></div>
+        <div><h3>AI Assistant</h3><p>Ask questions and receive helpful explanations about scholarships and application requirements.</p></div>
+      </button>
+      <button class="feature" type="button" style="--accent:#f97316" data-scroll="#guidance">
+        <div class="feature__head"><span class="ico ico--orange"><svg aria-hidden="true"><use href="#i-file"/></svg></span><span class="feature__num">05</span></div>
+        <div><h3>Application Guidance</h3><p>Understand the application process and the documents needed for each scholarship.</p></div>
+      </button>
+      <button class="feature" type="button" style="--accent:#0ea5e9" data-scroll="#deadlines">
+        <div class="feature__head"><span class="ico ico--sky"><svg aria-hidden="true"><use href="#i-calendar"/></svg></span><span class="feature__num">06</span></div>
+        <div><h3>Deadline Tracking</h3><p>Keep track of important application deadlines and avoid missing opportunities.</p></div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="section section--tint" id="about" aria-labelledby="about-title">
+  <div class="container split">
+    <div class="mockup" aria-label="Sample AI assistant conversation">
+      <div class="mockup__chrome">
+        <div class="mockup__dots"><span></span><span></span><span></span></div>
+        <div class="mockup__url" style="margin:0 auto">ScholarEase AI Assistant</div>
+        <span class="badge badge--green">Sample</span>
+      </div>
+      <div class="chat__log" style="max-height:none">
+        <div class="bubble bubble--user"><div class="bubble__text">I'm currently studying engineering. How can I find scholarships suitable for me?</div></div>
+        <div class="bubble bubble--ai">
+          <span class="avatar"><svg aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+          <div class="bubble__text">Welcome! I can help you discover scholarships based on your course, academic qualifications, family income and other eligibility details.
+
+Let's begin by understanding your student profile.</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-left:44px">
+          <span class="chip">Engineering Grants</span>
+          <span class="chip">Eligibility Criteria</span>
+          <span class="chip">Required Documents</span>
+        </div>
+      </div>
+      <div style="border-top:1px solid #e2e8f0;padding:18px 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:linear-gradient(90deg,#faf5ff,#fdf2f8)">
+        <div><div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7c3aed">Course</div><div style="font-size:14px;color:#0f172a;font-weight:600">Your course</div></div>
+        <div><div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#db2777">Category</div><div style="font-size:14px;color:#0f172a;font-weight:600">Your category</div></div>
+        <div><div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ea580c">Status</div><div style="font-size:14px;color:#0f172a;font-weight:600">Not checked</div></div>
+      </div>
+    </div>
+
+    <div class="split__copy">
+      <span class="eyebrow">About ScholarEase</span>
+      <h2 class="h2" id="about-title">Making Scholarship Discovery <span class="gradient-text">Simple for Every Student</span></h2>
+      <p class="lead">ScholarEase brings scholarship opportunities and intelligent guidance together in one platform. By understanding each student's educational background and eligibility, our system helps reduce the confusion involved in finding financial support for education.</p>
+      <ul class="checklist">
+        <li><span class="check-dot check-dot--a"><svg aria-hidden="true"><use href="#i-check"/></svg></span>Less time spent searching</li>
+        <li><span class="check-dot check-dot--b"><svg aria-hidden="true"><use href="#i-check"/></svg></span>Better understanding of eligibility</li>
+        <li><span class="check-dot check-dot--c"><svg aria-hidden="true"><use href="#i-check"/></svg></span>Easier access to relevant opportunities</li>
+        <li><span class="check-dot check-dot--d"><svg aria-hidden="true"><use href="#i-check"/></svg></span>Verified funding sources</li>
+      </ul>
+      <div><a href="#features" class="btn btn--soft">Discover Our Platform <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FUNDING ===================== -->
+<section class="section" aria-labelledby="funding-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Verified Funding</span>
+      <h2 class="h2" id="funding-title">Connecting Students With <span class="gradient-text">Verified Funding</span></h2>
+      <p class="lead">ScholarEase uses an intelligent AI assistant to match students with verified scholarships across government and private institutions, supporting school, undergraduate, engineering and postgraduate students.</p>
+    </div>
+    <div class="funding">
+      <div class="funding__card funding__card--a">
+        <span class="ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+        <h3>Instant eligibility verification</h3>
+        <p>Check your profile against complex criteria in a single place.</p>
+      </div>
+      <div class="funding__card funding__card--b">
+        <span class="ico"><svg aria-hidden="true"><use href="#i-target"/></svg></span>
+        <h3>Personalized recommendations</h3>
+        <p>Suggestions aligned with your family income and academic record.</p>
+      </div>
+      <div class="funding__card funding__card--c">
+        <span class="ico"><svg aria-hidden="true"><use href="#i-calendar"/></svg></span>
+        <h3>Guidance on deadlines</h3>
+        <p>Clear direction on documents, preparation and submission dates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<section class="section section--tint" id="how-it-works" aria-labelledby="how-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">How It Works</span>
+      <h2 class="h2" id="how-title">From profile to application in <span class="gradient-text">four simple steps</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="step__circle" style="--c:linear-gradient(135deg,#6366f1,#4f46e5)">1</span><h3>Create your profile</h3><p>Register with your basic details, then add your academic and eligibility information.</p></div>
+      <div class="step"><span class="step__circle" style="--c:linear-gradient(135deg,#f472b6,#ec4899)">2</span><h3>Discover scholarships</h3><p>Search by course, level, state and category, or ask the AI assistant for options.</p></div>
+      <div class="step"><span class="step__circle" style="--c:linear-gradient(135deg,#fb923c,#f97316)">3</span><h3>Check eligibility</h3><p>See which requirements you meet, which are missing, and why the result was reached.</p></div>
+      <div class="step"><span class="step__circle" style="--c:linear-gradient(135deg,#2dd4bf,#14b8a6)">4</span><h3>Apply and track</h3><p>Follow the guidance, save opportunities and keep track of every deadline.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SCHOLARSHIP SEARCH ===================== -->
+<section class="section" id="ai-matching" aria-labelledby="matching-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">AI Scholarship Matching</span>
+      <h2 class="h2" id="matching-title">Search and get <span class="gradient-text">personalized recommendations</span></h2>
+      <p class="lead">Filter by course, education level, state and category. Recommendations appear here once the AI matching service is connected.</p>
+    </div>
+    <div class="tool-grid">
+      <form class="card card--accent-top" id="searchForm" novalidate>
+        <h3>Scholarship Search</h3>
+        <p>Choose the filters that describe you.</p>
+        <div class="stack">
+          <div class="field">
+            <label for="sCourse">Course</label>
+            <select id="sCourse">
+              <option value="">Any course</option>
+              <option>Engineering</option>
+              <option>Medicine</option>
+              <option>Science</option>
+              <option>Commerce</option>
+              <option>Arts &amp; Humanities</option>
+              <option>Law</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sLevel">Education level</label>
+            <select id="sLevel">
+              <option value="">Any level</option>
+              <option>School</option>
+              <option>Undergraduate</option>
+              <option>Postgraduate</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sState">State</label>
+            <input id="sState" type="text" placeholder="e.g. Tamil Nadu" maxlength="60" />
+          </div>
+          <div class="field">
+            <label for="sCategory">Scholarship category</label>
+            <select id="sCategory">
+              <option value="">All categories</option>
+              <option value="government">Government</option>
+              <option value="private">Private</option>
+              <option value="merit">Merit-Based</option>
+              <option value="need">Need-Based</option>
+              <option value="engineering">Engineering</option>
+            </select>
+          </div>
+          <button class="btn btn--grad btn--block" type="submit" id="searchBtn">
+            <svg aria-hidden="true"><use href="#i-search"/></svg> Search scholarships
+          </button>
+        </div>
+      </form>
+
+      <div class="card" aria-live="polite">
+        <div class="results-meta">
+          <span id="resultsCount">No search run yet</span>
+          <span class="badge badge--amber">Data source not connected</span>
+        </div>
+        <div id="resultsArea" class="row-list">
+          <div class="empty-state">
+            <strong>No scholarship results yet</strong>
+            Choose your filters and press Search. Results will appear here once scholarship data is connected.
+          </div>
+        </div>
+        <h4 class="section-sub">AI Recommendations</h4>
+        <div class="empty-state">
+          <strong>Recommendations unavailable</strong>
+          Complete your student profile and connect the AI matching service to see personalized suggestions.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CATEGORIES ===================== -->
+<section class="section section--tint" id="categories" aria-labelledby="categories-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Explore</span>
+      <h2 class="h2" id="categories-title">Browse by <span class="gradient-text">scholarship category</span></h2>
+      <p class="lead">Select a category to pre-fill the search above.</p>
+    </div>
+    <div class="categories">
+      <button class="category category--government" type="button" data-category="government">
+        <span class="ico"><svg aria-hidden="true"><use href="#i-building"/></svg></span>
+        <h3>Government</h3>
+        <p>National and state-run scholarship schemes for students.</p>
+        <span class="category__go">Explore <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </button>
+      <button class="category category--merit" type="button" data-category="merit">
+        <span class="ico"><svg aria-hidden="true"><use href="#i-award"/></svg></span>
+        <h3>Merit-Based</h3>
+        <p>Awards for strong academic performance and achievements.</p>
+        <span class="category__go">Explore <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </button>
+      <button class="category category--need" type="button" data-category="need">
+        <span class="ico"><svg aria-hidden="true"><use href="#i-heart"/></svg></span>
+        <h3>Need-Based</h3>
+        <p>Financial support for students with limited family income.</p>
+        <span class="category__go">Explore <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </button>
+      <button class="category category--engineering" type="button" data-category="engineering">
+        <span class="ico"><svg aria-hidden="true"><use href="#i-layers"/></svg></span>
+        <h3>Engineering</h3>
+        <p>Opportunities for engineering and technology students.</p>
+        <span class="category__go">Explore <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ELIGIBILITY ===================== -->
+<section class="section" id="eligibility" aria-labelledby="elig-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Smart Eligibility Checker</span>
+      <h2 class="h2" id="elig-title">Know where you <span class="gradient-text">stand</span></h2>
+      <p class="lead">Enter what you know about your profile. Anything you leave blank is listed as missing.</p>
+    </div>
+    <div class="tool-grid" style="grid-template-columns:1fr 1fr">
+      <form class="card card--accent-top" id="eligibilityForm" novalidate>
+        <h3>Your Profile</h3>
+        <p>Used to check which requirements you meet.</p>
+        <div class="stack">
+          <div class="field">
+            <label for="eCourse">Course</label>
+            <input id="eCourse" type="text" placeholder="e.g. B.Tech Computer Science" maxlength="100" />
+          </div>
+          <div class="field">
+            <label for="eLevel">Education level</label>
+            <select id="eLevel">
+              <option value="">Select level</option>
+              <option>School</option>
+              <option>Undergraduate</option>
+              <option>Postgraduate</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="eAcademic">Latest academic score or CGPA</label>
+            <input id="eAcademic" type="text" placeholder="e.g. 8.4 CGPA" maxlength="40" />
+          </div>
+          <div class="field">
+            <label for="eIncome">Family income category</label>
+            <select id="eIncome">
+              <option value="">Select category</option>
+              <option>Below threshold</option>
+              <option>Above threshold</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+          <button class="btn btn--grad btn--block" type="submit">Check eligibility</button>
+        </div>
+      </form>
+
+      <div class="card" aria-live="polite">
+        <h3>Your Result</h3>
+        <p>The result explains what was checked and why.</p>
+        <div class="eligibility-result" id="eligibilityResult">
+          <div class="status-banner">
+            <span class="ico ico--sm ico--amber"><svg aria-hidden="true"><use href="#i-alert"/></svg></span>
+            <div><strong>Not checked yet</strong><p>Fill in the form and press Check eligibility.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AI ASSISTANT ===================== -->
+<section class="section section--tint" id="assistant" aria-labelledby="assistant-title">
+  <div class="container split">
+    <div>
+      <span class="eyebrow">AI Scholarship Assistant</span>
+      <h2 class="h2" id="assistant-title" style="margin-top:16px">Ask about scholarships <span class="gradient-text">in plain language</span></h2>
+      <p class="lead" style="margin-top:16px">Ask about eligibility, required documents or how to apply. The assistant answers once it is connected to ScholarEase's AI service.</p>
+      <ul class="checklist" style="margin-top:26px">
+        <li><span class="check-dot check-dot--a"><svg aria-hidden="true"><use href="#i-message"/></svg></span>Explain scholarship requirements</li>
+        <li><span class="check-dot check-dot--b"><svg aria-hidden="true"><use href="#i-file"/></svg></span>List documents for each application</li>
+        <li><span class="check-dot check-dot--d"><svg aria-hidden="true"><use href="#i-calendar"/></svg></span>Point out upcoming deadlines</li>
+      </ul>
+    </div>
+    <div class="mockup chat-mock" role="region" aria-label="Scholarship assistant chat">
+      <div class="mockup__chrome">
+        <div class="mockup__dots"><span></span><span></span><span></span></div>
+        <div class="mockup__url" style="margin:0 auto">ScholarEase Assistant</div>
+        <span class="badge badge--amber">Not connected</span>
+      </div>
+      <div class="chat__log" id="chatLog" role="log" aria-live="polite">
+        <div class="bubble bubble--ai">
+          <span class="avatar"><svg aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+          <div class="bubble__text">Hi! I'm the ScholarEase assistant. Tell me your course and education level, and I'll help you work out where to start.</div>
+        </div>
+      </div>
+      <div class="typing" id="typing" aria-hidden="true"></div>
+      <div class="chat__chips" id="chatChips">
+        <button class="chip" type="button" data-prompt="I am a second-year engineering student. Which scholarships can I apply for?">Engineering scholarships</button>
+        <button class="chip" type="button" data-prompt="Which documents do I usually need for a scholarship?">Required documents</button>
+        <button class="chip" type="button" data-prompt="How do I check if I am eligible?">Check eligibility</button>
+      </div>
+      <form class="chat__form" id="chatForm">
+        <label for="chatInput" class="sr-only">Ask a scholarship question</label>
+        <input id="chatInput" type="text" placeholder="Ask a scholarship question..." maxlength="500" autocomplete="off" />
+        <button class="btn btn--grad" type="submit" aria-label="Send message"><svg aria-hidden="true"><use href="#i-send"/></svg></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== APPLICATION GUIDANCE ===================== -->
+<section class="section" id="guidance" aria-labelledby="guidance-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Application Guidance</span>
+      <h2 class="h2" id="guidance-title">Apply with <span class="gradient-text">confidence</span></h2>
+      <p class="lead">A general guide to scholarship applications. Always confirm details on the official scholarship page.</p>
+    </div>
+    <div class="guide-grid">
+      <div class="guide" style="--accent:#ec4899">
+        <span class="ico ico--pink"><svg aria-hidden="true"><use href="#i-file"/></svg></span>
+        <h3>Prepare your documents</h3>
+        <ul>
+          <li>Academic transcripts or mark sheets</li>
+          <li>Proof of identity and residence</li>
+          <li>Family income certificate, where required</li>
+          <li>Passport-size photograph and bank details</li>
+        </ul>
+      </div>
+      <div class="guide" style="--accent:#6366f1">
+        <span class="ico ico--indigo"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+        <h3>Follow the process</h3>
+        <ol>
+          <li>Read the eligibility criteria carefully</li>
+          <li>Register on the official portal</li>
+          <li>Fill in the form and upload documents</li>
+          <li>Save the confirmation and track the status</li>
+        </ol>
+      </div>
+      <div class="guide" style="--accent:#14b8a6">
+        <span class="ico ico--teal"><svg aria-hidden="true"><use href="#i-external"/></svg></span>
+        <h3>Official application portals</h3>
+        <div class="portal-list" id="portalList"></div>
+        <p style="font-size:14px;color:#64748b">Always apply only through official websites.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DEADLINE TRACKING ===================== -->
+<section class="section section--tint" id="deadlines" aria-labelledby="deadline-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Deadline Tracking</span>
+      <h2 class="h2" id="deadline-title">Never miss a <span class="gradient-text">deadline</span></h2>
+      <p class="lead">Add the scholarships you plan to apply for. Your list is saved in this browser only.</p>
+    </div>
+    <div class="card card--accent-top">
+      <div class="stats-line">
+        <span class="badge badge--indigo">Total: <span id="dlTotal" style="margin-left:4px">0</span></span>
+        <span class="badge badge--amber">Due in 30 days: <span id="dlSoon" style="margin-left:4px">0</span></span>
+        <span class="badge badge--pink">Overdue: <span id="dlOverdue" style="margin-left:4px">0</span></span>
+      </div>
+      <form class="deadline-form" id="deadlineForm" novalidate>
+        <div class="field">
+          <label for="dlName">Scholarship name</label>
+          <input id="dlName" type="text" maxlength="120" placeholder="e.g. State Merit Scholarship" />
+          <span class="error-text" id="dlNameError"></span>
+        </div>
+        <div class="field">
+          <label for="dlDate">Application deadline</label>
+          <input id="dlDate" type="date" />
+          <span class="error-text" id="dlDateError"></span>
+        </div>
+        <button class="btn btn--grad" type="submit">Add deadline</button>
+      </form>
+      <div class="deadline-list" id="deadlineList">
+        <div class="empty-state"><strong>No deadlines added</strong>Add a scholarship and its deadline to start tracking.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA + REGISTRATION ===================== -->
+<section class="section" id="register" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta">
+      <div style="max-width:600px">
+        <h2 id="cta-title">Your Next Opportunity Could Change Your Future.</h2>
+        <p>Start discovering scholarship opportunities that match your educational journey today.</p>
+      </div>
+      <div class="cta__actions">
+        <label for="ctaEmail" class="sr-only">Student email</label>
+        <input id="ctaEmail" type="email" placeholder="Enter your student email" />
+        <a href="#registerForm" class="btn btn--white" id="ctaStart">Get Started Today <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <button class="link-btn" type="button" data-scroll="#categories">Explore Categories</button>
+      </div>
+    </div>
+
+    <div class="register" style="margin-top:80px">
+      <div class="register__info">
+        <span class="eyebrow">Student Registration</span>
+        <h2 class="h2" style="margin-top:16px">Create your <span class="gradient-text">ScholarEase</span> account</h2>
+        <p class="lead" style="margin-top:16px">Start with three details. You can add your academic and family income information later in your student profile.</p>
+        <ul>
+          <li><span class="check-dot check-dot--a"><svg aria-hidden="true"><use href="#i-check"/></svg></span>Quick, three-field sign-up</li>
+          <li><span class="check-dot check-dot--c"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>Your details are used only to register your interest</li>
+          <li><span class="check-dot check-dot--b"><svg aria-hidden="true"><use href="#i-target"/></svg></span>Personalized matching after you complete your profile</li>
+        </ul>
+      </div>
+
+      <form class="card card--accent-top" id="registerForm" novalidate>
+        <h3>Student Registration</h3>
+        <p>All fields are required.</p>
+        <div class="stack">
+          <div class="field">
+            <label for="regName">Full name</label>
+            <input id="regName" name="name" type="text" autocomplete="name" maxlength="100" placeholder="As it appears on your records" required />
+            <span class="error-text" id="regNameError"></span>
+          </div>
+          <div class="field">
+            <label for="regEmail">Email address</label>
+            <input id="regEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required />
+            <span class="error-text" id="regEmailError"></span>
+          </div>
+          <div class="field">
+            <label for="regPhone">Phone number</label>
+            <input id="regPhone" name="phone" type="tel" autocomplete="tel" maxlength="24" placeholder="+91 98765 43210" required />
+            <span class="hint">8 to 15 digits. Spaces, dashes and a leading + are allowed.</span>
+            <span class="error-text" id="regPhoneError"></span>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--grad btn--block" type="submit" id="regSubmit">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="btn-label">Create account</span>
+            </button>
+            <p class="form-note">A confirmation appears once your request has been sent securely.</p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a href="#top" class="brand">
+          <span class="brand__mark"><svg aria-hidden="true"><use href="#i-award"/></svg></span>ScholarEase
+        </a>
+        <p class="footer__about">Smarter scholarship discovery for school, college, engineering and postgraduate students.</p>
+      </div>
+      <div class="footer__col--a">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+        </ul>
+      </div>
+      <div class="footer__col--b">
+        <h3>Explore</h3>
+        <ul>
+          <li><button type="button" data-category="government">Government</button></li>
+          <li><button type="button" data-category="merit">Merit-Based</button></li>
+          <li><button type="button" data-category="need">Need-Based</button></li>
+          <li><button type="button" data-category="engineering">Engineering</button></li>
+        </ul>
+      </div>
+      <div class="footer__col--c">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="mailto:support@scholarease.example">Contact Us</a></li>
+          <li><button type="button" data-toast="info" data-toast-msg="The help center will be available soon.">Help Center</button></li>
+          <li><button type="button" data-toast="info" data-toast-msg="The privacy policy will be published before launch.">Privacy Policy</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__copy">
+      <span>&copy; 2026 ScholarEase. All rights reserved.</span>
+      <span>Built for students, by students.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<script>
+/* ==========================================================
+   SAFETY GUARD
+   Stops any form from submitting the normal browser way. All forms
+   are handled by JavaScript below, which prevents the
+   "Blocked form submission" error in sandboxed previews.
+   ========================================================== */
+document.addEventListener("submit", function (e) { e.preventDefault(); }, true);
+
+/* ==========================================================
+   CONFIGURATION
+   ========================================================== */
+
+// Deployed Google Apps Script Web App URL (ends in /exec)
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyhIgu9Ew2Vqm7zCdctRrIvSfW0GMOflrGyp12Ve5tfGS6faQ4mTpvrM8pkp69I7--S/exec";
+
+// Official portals shown in Application Guidance. Edit to match your students' needs.
+const OFFICIAL_PORTALS = [
+  { name: "National Scholarship Portal", url: "https://scholarships.gov.in", note: "Government · India" }
+];
+
+// Future AI integration point: replace with a call to your AI API.
+async function askAssistant(message) {
+  return "The AI assistant isn't connected yet, so I can't answer that question right now. Once ScholarEase's AI service is connected, I'll explain eligibility, documents and deadlines for you.";
+}
+
+// Future scholarship data integration point. Return an array of
+// { name, provider, deadline, url }, or null while no data source is connected.
+async function fetchScholarships(filters) {
+  return null;
+}
+
+/* ==========================================================
+   HELPERS
+   ========================================================== */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function showToast(type, title, message, timeout = 5000) {
+  const stack = $("#toastStack");
+  if (!stack) return;
+  const toast = document.createElement("div");
+  toast.className = `toast toast--${type}`;
+  toast.setAttribute("role", type === "error" ? "alert" : "status");
+  const body = document.createElement("div");
+  const strong = document.createElement("strong");
+  strong.textContent = title;
+  body.appendChild(strong);
+  body.appendChild(document.createTextNode(message));
+  const close = document.createElement("button");
+  close.className = "toast__close";
+  close.setAttribute("aria-label", "Dismiss notification");
+  close.textContent = "\u00d7";
+  close.addEventListener("click", () => toast.remove());
+  toast.appendChild(body);
+  toast.appendChild(close);
+  stack.appendChild(toast);
+  if (timeout) setTimeout(() => toast.remove(), timeout);
+}
+
+function setFieldError(input, message) {
+  const errorEl = document.getElementById(input.id + "Error");
+  input.classList.toggle("is-invalid", Boolean(message));
+  input.setAttribute("aria-invalid", message ? "true" : "false");
+  if (errorEl) errorEl.textContent = message || "";
+  return !message;
+}
+
+/* Validation rules (mirror Code_Pro.gs) */
+const RULES = {
+  name: value => {
+    if (!value) return "Full name is required.";
+    if (value.length > 100) return "Full name must be 100 characters or fewer.";
+    if (!/^[\p{L}\p{M}][\p{L}\p{M} .'\-]*$/u.test(value)) return "Use letters, spaces, periods, apostrophes or hyphens only.";
+    return "";
+  },
+  email: value => {
+    if (!value) return "Email address is required.";
+    if (value.length > 254) return "Email address is too long.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) return "Enter a valid email, such as name@example.com.";
+    return "";
+  },
+  phone: value => {
+    if (!value) return "Phone number is required.";
+    const compact = value.replace(/[\s\-().]/g, "");
+    if (!/^\+?\d+$/.test(compact)) return "Use digits only, with an optional leading +.";
+    const digits = compact.replace(/^\+/, "").length;
+    if (digits < 8 || digits > 15) return "Phone number must contain 8 to 15 digits.";
+    return "";
+  }
+};
+
+/* Run each feature in isolation, so one failure never stops the rest of the page */
+function safeInit(name, fn) {
+  try { fn(); } catch (err) { console.error(`ScholarEase: ${name} failed to start`, err); }
+}
+
+/* ==========================================================
+   NAVIGATION AND SCROLLING
+   ========================================================== */
+safeInit("navigation", () => {
+  const navToggle = $("#navToggle");
+  const navMobile = $("#navMobile");
+  navToggle.addEventListener("click", () => {
+    const open = navMobile.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.innerHTML = `<svg aria-hidden="true"><use href="#${open ? "i-close" : "i-menu"}"/></svg>`;
+  });
+  $$("#navMobile a").forEach(a => a.addEventListener("click", () => {
+    navMobile.classList.remove("is-open");
+    navToggle.setAttribute("aria-expanded", "false");
+    navToggle.innerHTML = '<svg aria-hidden="true"><use href="#i-menu"/></svg>';
+  }));
+
+  $$("[data-scroll]").forEach(el => el.addEventListener("click", () => {
+    const target = $(el.dataset.scroll);
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+
+  $$("[data-toast]").forEach(el => el.addEventListener("click", () => {
+    showToast(el.dataset.toast, "ScholarEase", el.dataset.toastMsg);
+  }));
+});
+
+/* Categories pre-fill the search filter */
+safeInit("categories", () => {
+  $$("[data-category]").forEach(el => el.addEventListener("click", () => {
+    $("#sCategory").value = el.dataset.category;
+    $("#ai-matching").scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+});
+
+/* Dashboard mockup tabs */
+safeInit("dashboard tabs", () => {
+  const targets = { matches: "#ai-matching", eligibility: "#eligibility", assistant: "#assistant", deadlines: "#deadlines" };
+  $$(".side-tab").forEach(tab => tab.addEventListener("click", () => {
+    $$(".side-tab").forEach(t => {
+      t.classList.toggle("is-active", t === tab);
+      t.setAttribute("aria-selected", String(t === tab));
+    });
+    const section = $(targets[tab.dataset.target]);
+    if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+});
+
+/* Portal links */
+safeInit("portals", () => {
+  $("#portalList").innerHTML = OFFICIAL_PORTALS.map(p => `
+    <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
+      <span>${escapeHtml(p.name)}<small>${escapeHtml(p.note)}</small></span>
+      <svg aria-hidden="true"><use href="#i-external"/></svg>
+    </a>`).join("");
+});
+
+/* ==========================================================
+   SCHOLARSHIP SEARCH
+   ========================================================== */
+safeInit("search", () => {
+  const form = $("#searchForm");
+  const resultsArea = $("#resultsArea");
+  const resultsCount = $("#resultsCount");
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const btn = $("#searchBtn");
+    const filters = {
+      course: $("#sCourse").value,
+      level: $("#sLevel").value,
+      state: $("#sState").value.trim(),
+      category: $("#sCategory").value
+    };
+
+    btn.disabled = true;
+    resultsCount.textContent = "Searching...";
+    try {
+      const results = await fetchScholarships(filters);
+      if (results === null) {
+        resultsCount.textContent = "Search not available";
+        resultsArea.innerHTML = `<div class="empty-state"><strong>Scholarship data is not connected yet</strong>
+          Your filters are ready (${escapeHtml(describeFilters(filters))}). Results will appear here once a data source is connected.</div>`;
+      } else if (results.length === 0) {
+        resultsCount.textContent = "0 results";
+        resultsArea.innerHTML = `<div class="empty-state"><strong>No scholarships match these filters</strong>Try a broader course, level or category.</div>`;
+      } else {
+        resultsCount.textContent = `${results.length} result${results.length === 1 ? "" : "s"}`;
+        resultsArea.innerHTML = results.map(renderResultCard).join("");
+      }
+    } catch (err) {
+      console.error(err);
+      resultsCount.textContent = "Search failed";
+      showToast("error", "Search failed", "We couldn't load scholarships. Please try again.");
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  function describeFilters(f) {
+    const parts = [f.course, f.level, f.state, f.category].filter(Boolean);
+    return parts.length ? parts.join(", ") : "no filters selected";
+  }
+
+  function renderResultCard(s) {
+    const track = s.deadline ? `<button class="btn btn--soft btn--sm" type="button" data-track="${escapeHtml(JSON.stringify(s))}">Track deadline</button>` : "";
+    const link = s.url ? `<a class="btn btn--grad btn--sm" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">Official page</a>` : "";
+    return `
+      <div class="result-card">
+        <div>
+          <h4>${escapeHtml(s.name)}</h4>
+          <p>${escapeHtml(s.provider || "")}${s.deadline ? " · Deadline " + escapeHtml(s.deadline) : ""}</p>
+        </div>
+        <div class="result-card__actions">${track}${link}</div>
+      </div>`;
+  }
+
+  resultsArea.addEventListener("click", e => {
+    const btn = e.target.closest("[data-track]");
+    if (!btn) return;
+    try {
+      const s = JSON.parse(btn.dataset.track);
+      addDeadline(s.name, s.deadline);
+      showToast("success", "Tracking", `${s.name} was added to your deadlines.`);
+    } catch {
+      showToast("error", "Couldn't track", "This scholarship could not be added.");
+    }
+  });
+});
+
+/* ==========================================================
+   ELIGIBILITY CHECKER (profile completeness)
+   ========================================================== */
+safeInit("eligibility", () => {
+  const FIELDS = [
+    { id: "eCourse", label: "Course" },
+    { id: "eLevel", label: "Education level" },
+    { id: "eAcademic", label: "Academic score or CGPA" },
+    { id: "eIncome", label: "Family income category" }
+  ];
+  $("#eligibilityForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const provided = [], missing = [];
+    FIELDS.forEach(f => (($("#" + f.id).value.trim()) ? provided : missing).push(f.label));
+
+    const complete = missing.length === 0;
+    $("#eligibilityResult").innerHTML = `
+      <div class="status-banner ${complete ? "status-banner--ok" : "status-banner--warn"}">
+        <span class="ico ico--sm ${complete ? "ico--teal" : "ico--amber"}"><svg aria-hidden="true"><use href="#${complete ? "i-check-circle" : "i-alert"}"/></svg></span>
+        <div>
+          <strong>${complete ? "Profile complete" : "Profile incomplete"}</strong>
+          <p>${escapeHtml(complete
+            ? "Every field needed for a check is filled in. Official rules for each scholarship aren't loaded yet, so this does not confirm you qualify."
+            : `Add the missing details to complete your profile. ${missing.length} of ${FIELDS.length} fields are still empty.`)}</p>
+        </div>
+      </div>
+      <div class="req-columns">
+        <div class="req-col req-col--ok">
+          <h4>Matching requirements</h4>
+          <ul>${provided.length
+            ? provided.map(p => `<li><svg style="color:#16a34a" aria-hidden="true"><use href="#i-check"/></svg>${escapeHtml(p)} provided</li>`).join("")
+            : "<li>None yet</li>"}</ul>
+        </div>
+        <div class="req-col req-col--miss">
+          <h4>Missing requirements</h4>
+          <ul>${missing.length
+            ? missing.map(m => `<li><svg style="color:#ea580c" aria-hidden="true"><use href="#i-alert"/></svg>${escapeHtml(m)} needed</li>`).join("")
+            : "<li>None</li>"}</ul>
+        </div>
+      </div>`;
+  });
+});
+
+/* ==========================================================
+   AI ASSISTANT CHAT
+   ========================================================== */
+safeInit("chat", () => {
+  const log = $("#chatLog");
+  const input = $("#chatInput");
+  const typing = $("#typing");
+
+  function appendBubble(role, text) {
+    const wrap = document.createElement("div");
+    wrap.className = `bubble bubble--${role}`;
+    const bubble = document.createElement("div");
+    bubble.className = "bubble__text";
+    bubble.textContent = text;
+    if (role === "ai") {
+      const avatar = document.createElement("span");
+      avatar.className = "avatar";
+      avatar.innerHTML = '<svg aria-hidden="true"><use href="#i-sparkle"/></svg>';
+      wrap.appendChild(avatar);
+    }
+    wrap.appendChild(bubble);
+    log.appendChild(wrap);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  async function send(text) {
+    const message = text.trim();
+    if (!message) return;
+    appendBubble("user", message);
+    input.value = "";
+    typing.textContent = "Assistant is typing...";
+    try {
+      appendBubble("ai", await askAssistant(message));
+    } catch (err) {
+      console.error(err);
+      appendBubble("ai", "Sorry, the assistant couldn't respond. Please try again.");
+    } finally {
+      typing.textContent = "";
+    }
+  }
+
+  $("#chatForm").addEventListener("submit", e => { e.preventDefault(); send(input.value); });
+  $$("#chatChips .chip").forEach(chip => chip.addEventListener("click", () => send(chip.dataset.prompt)));
+});
+
+/* ==========================================================
+   DEADLINE TRACKER (saved in this browser)
+   ========================================================== */
+const DEADLINE_KEY = "scholarease.deadlines.v1";
+let deadlines = [];
+
+function loadDeadlines() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(DEADLINE_KEY) || "[]");
+    deadlines = Array.isArray(parsed) ? parsed : [];
+  } catch {
+    deadlines = [];
+  }
+}
+
+function persistDeadlines() {
+  try { localStorage.setItem(DEADLINE_KEY, JSON.stringify(deadlines)); } catch { /* storage blocked: list still works this session */ }
+}
+
+function addDeadline(name, date) {
+  deadlines.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, date });
+  deadlines.sort((a, b) => a.date.localeCompare(b.date));
+  persistDeadlines();
+  renderDeadlines();
+}
+
+function daysUntil(dateStr) {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const target = new Date(y, m - 1, d);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return Math.round((target - today) / 86400000);
+}
+
+function renderDeadlines() {
+  const list = $("#deadlineList");
+  if (!list) return;
+  let soon = 0, overdue = 0;
+
+  if (!deadlines.length) {
+    list.innerHTML = `<div class="empty-state"><strong>No deadlines added</strong>Add a scholarship and its deadline to start tracking.</div>`;
+  } else {
+    list.innerHTML = deadlines.map(d => {
+      const days = daysUntil(d.date);
+      if (days < 0) overdue++;
+      else if (days <= 30) soon++;
+      const label = days < 0 ? `Overdue by ${Math.abs(days)} day${Math.abs(days) === 1 ? "" : "s"}`
+        : days === 0 ? "Due today"
+        : `${days} day${days === 1 ? "" : "s"} left`;
+      const badge = days < 0 ? "badge--slate" : days <= 30 ? "badge--amber" : "badge--green";
+      return `
+        <div class="deadline-item">
+          <div>
+            <div class="deadline-item__title">${escapeHtml(d.name)}</div>
+            <div class="deadline-item__meta">${escapeHtml(d.date)}</div>
+          </div>
+          <div class="deadline-item__actions">
+            <span class="badge ${badge}">${label}</span>
+            <button class="icon-btn" type="button" data-remove="${d.id}" aria-label="Remove ${escapeHtml(d.name)}"><svg aria-hidden="true"><use href="#i-trash"/></svg></button>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  $("#dlTotal").textContent = deadlines.length;
+  $("#dlSoon").textContent = soon;
+  $("#dlOverdue").textContent = overdue;
+  $("#kpiDue").textContent = deadlines.length ? soon : "\u2014";
+  $("#kpiMatched").textContent = "\u2014";
+  $("#kpiTop").textContent = "\u2014";
+
+  $$("[data-remove]", list).forEach(btn => btn.addEventListener("click", () => {
+    deadlines = deadlines.filter(d => d.id !== btn.dataset.remove);
+    persistDeadlines();
+    renderDeadlines();
+  }));
+}
+
+safeInit("deadline form", () => {
+  $("#deadlineForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const nameInput = $("#dlName");
+    const dateInput = $("#dlDate");
+    const name = nameInput.value.trim();
+    const date = dateInput.value;
+
+    let ok = setFieldError(nameInput, name ? "" : "Enter a scholarship name.");
+    ok = setFieldError(dateInput, date ? "" : "Choose a deadline date.") && ok;
+    if (!ok) return;
+
+    addDeadline(name, date);
+    nameInput.value = "";
+    dateInput.value = "";
+    showToast("success", "Deadline added", `${name} is on your list.`);
+  });
+});
+
+/* ==========================================================
+   REGISTRATION (GET request to Google Apps Script)
+   ========================================================== */
+safeInit("registration", () => {
+  const form = $("#registerForm");
+  const submitBtn = $("#regSubmit");
+  const fields = { name: $("#regName"), email: $("#regEmail"), phone: $("#regPhone") };
+
+  Object.entries(fields).forEach(([key, input]) => input.addEventListener("input", () => {
+    if (input.classList.contains("is-invalid")) setFieldError(input, RULES[key](input.value.trim()));
+  }));
+
+  function validateAll() {
+    let valid = true;
+    Object.entries(fields).forEach(([key, input]) => {
+      valid = setFieldError(input, RULES[key](input.value.trim())) && valid;
+    });
+    return valid;
+  }
+
+  function setSubmitting(on) {
+    submitBtn.disabled = on;
+    submitBtn.classList.toggle("is-loading", on);
+    $(".btn-label", submitBtn).textContent = on ? "Submitting..." : "Create account";
+  }
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!validateAll()) {
+      showToast("error", "Check your details", "Please correct the highlighted fields.");
+      const first = form.querySelector(".is-invalid");
+      if (first) first.focus();
+      return;
+    }
+
+    const params = new URLSearchParams({
+      name: fields.name.value.trim(),
+      email: fields.email.value.trim(),
+      phone: fields.phone.value.trim()
+    });
+
+    setSubmitting(true);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+
+    try {
+      // no-cors: the browser can't read the reply, so "sent" is what we can confirm.
+      await fetch(SCRIPT_URL + "?" + params.toString(), { method: "GET", mode: "no-cors", signal: controller.signal });
+      showToast("success", "Registration sent", "Thank you! Your details have been sent and are being saved.", 7000);
+      form.reset();
+      Object.values(fields).forEach(i => i.classList.remove("is-invalid"));
+      $$(".error-text", form).forEach(el => (el.textContent = ""));
+      $("#ctaEmail").value = "";
+    } catch (err) {
+      console.error("Registration request failed:", err);
+      showToast(
+        "error",
+        "Registration failed",
+        err.name === "AbortError"
+          ? "The request timed out. Please check your connection and try again."
+          : "We couldn't send your registration. Please check your connection and try again.",
+        8000
+      );
+    } finally {
+      clearTimeout(timer);
+      setSubmitting(false);
+    }
+  });
+
+  // CTA email pre-fills the form
+  $("#ctaStart").addEventListener("click", () => {
+    const email = $("#ctaEmail").value.trim();
+    if (email) fields.email.value = email;
+    setTimeout(() => fields.name.focus({ preventScroll: true }), 400);
+  });
+  $("#ctaEmail").addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); $("#ctaStart").click(); }
+  });
+});
+
+/* ==========================================================
+   START
+   ========================================================== */
+safeInit("deadline tracker", () => {
+  loadDeadlines();
+  renderDeadlines();
+});
+</script>
+</body>
+</html>
